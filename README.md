@@ -3,7 +3,7 @@
 ## 1. Thông tin sinh viên
 - **Họ và tên:** Nguyễn Tiến Cường
 - **MSSV:** 24127337
-- **Jupyter Book (GitHub Pages):** `https://nguyen-cuong-entropy.github.io/pre_processing/` *(cập nhật sau khi bật GitHub Pages)*
+- **Jupyter Book (GitHub Pages):** [https://nguyen-cuong-entropy.github.io/pre_processing/](https://nguyen-cuong-entropy.github.io/pre_processing/)
 - **Repository:** [https://github.com/NGUYEN-CUONG-ENTROPY/pre_processing](https://github.com/NGUYEN-CUONG-ENTROPY/pre_processing)
 
 ---
@@ -87,10 +87,3 @@ jupyter-book build book/
 ```
 
 Sau khi build thành công, mở tệp `book/_build/html/index.html` trên trình duyệt để xem toàn bộ cuốn sách.
-
-### Bước 4: Xuất bản lên GitHub Pages
-
-Repository đã tích hợp sẵn GitHub Actions workflow tại `.github/workflows/deploy-book.yml`:
-1. Push nhánh `main` lên GitHub.
-2. Vào **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**.
-3. Workflow sẽ tự động build `book/` và xuất bản lên GitHub Pages sau mỗi lần push.
