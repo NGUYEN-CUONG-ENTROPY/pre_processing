@@ -23,6 +23,17 @@ Toàn bộ dữ liệu thô **không** được đẩy lên repository Git mà �
 
 ```text
 pre_processing/
+├── .github/workflows/deploy-book.yml      # GitHub Actions tự động build & deploy GitHub Pages
+├── .specify/                              # Cấu hình & hiến pháp quy trình Spec Kit (constitution.md)
+├── specs/                                 # Tài liệu đặc tả, kế hoạch & danh sách công việc (SDD)
+│   └── 001-data-preprocessing-book/
+│       ├── spec.md                        # Đặc tả yêu cầu bài toán & tiêu chí nghiệm thu
+│       ├── plan.md                        # Kế hoạch kỹ thuật & kiến trúc hệ thống
+│       ├── research.md                    # Nghiên cứu lựa chọn tập dữ liệu & phương pháp thống kê
+│       ├── data-model.md                  # Cấu trúc dữ liệu & MetricRegistry
+│       ├── quickstart.md                  # Hướng dẫn kiểm chứng nhanh đầu-cuối
+│       ├── tasks.md                       # Danh sách 18 tác vụ chi tiết theo thứ tự phụ thuộc
+│       └── checklists/requirements.md     # Bảng kiểm chất lượng đặc tả
 ├── README.md                              # Tổng quan, thông tin sinh viên, mô tả dữ liệu, hướng dẫn build
 ├── requirements.txt                       # Phiên bản cố định của toàn bộ thư viện Python
 ├── book/                                  # Nguồn của Jupyter Book duy nhất
