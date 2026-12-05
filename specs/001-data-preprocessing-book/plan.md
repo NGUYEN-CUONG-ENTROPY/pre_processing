@@ -57,11 +57,11 @@ pre_processing/
 ├── .gitignore
 ├── README.md                         # Student info (Nguyễn Tiến Cường, 24127337), datasets, setup & build
 ├── requirements.txt                  # Pinned Python 3.11 dependencies
-├── src/
-│   ├── __init__.py
-│   ├── data_loader.py                # Reproducible HF download & caching for Adult & PlantVillage
-│   └── stats_utils.py                # Little's MCAR test, VIF, Jaccard matrix, metric persistence
 ├── book/
+│   ├── utils/
+│   │   ├── __init__.py
+│   │   ├── data_loader.py            # Reproducible HF download & caching for Adult & PlantVillage
+│   │   └── stats_utils.py            # Little's MCAR test, VIF, Jaccard matrix, metric persistence
 │   ├── _config.yml                   # Jupyter Book metadata & execution settings
 │   ├── _toc.yml                      # Table of Contents
 │   ├── index.md                      # Introduction & overview (Vietnamese)

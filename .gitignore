@@ -10,9 +10,11 @@ __pycache__/
 book/_build/
 _build/
 
-# Large raw/processed datasets (downloaded reproducibly by code)
-data/raw/
-data/processed/
+# Large raw/processed datasets (keep folders via .gitkeep, ignore data files)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
 
 # Local assignment brief & agent internals
 pre_processing.pdf

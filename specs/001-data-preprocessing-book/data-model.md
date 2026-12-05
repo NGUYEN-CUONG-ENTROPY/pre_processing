@@ -34,12 +34,12 @@
   - Tabular: `normality_tests`, `high_corr_pairs`, `littles_mcar`, `imputation_rmse`, `outlier_summary`, `outlier_jaccard`, `outlier_ks`, `scaling_levene`, `encoding_vif`, `feature_selection_cv_f1`, `imbalance_metrics`.
   - Image: `channel_stats`, `class_imbalance_ratio`, `phash_duplicates`, `resize_ssim_psnr`, `colorspace_pca_var`, `norm_ks_tests`, `ablation_scores`, `pca_variance_thresholds`, `edge_density_anova`.
 
-## 2. Reusable Helper Modules (`src/`)
+## 2. Reusable Helper Modules (`book/utils/`)
 
-- `src/data_loader.py`:
+- `book/utils/data_loader.py`:
   - `load_adult_census(raw_dir="data/raw") -> pd.DataFrame`
   - `load_plantvillage_subset(raw_dir="data/raw", target_classes=None, max_per_class=None, seed=42) -> pd.DataFrame`
-- `src/stats_utils.py`:
+- `book/utils/stats_utils.py`:
   - `littles_mcar_test(df: pd.DataFrame) -> dict` (returns `chi2`, `df`, `p_value`, `n_patterns`)
   - `compute_vif(X: pd.DataFrame) -> pd.DataFrame`
   - `jaccard_matrix(mask_dict: dict[str, np.ndarray]) -> pd.DataFrame`
