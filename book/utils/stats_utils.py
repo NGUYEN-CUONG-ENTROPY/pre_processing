@@ -76,12 +76,14 @@ def littles_mcar_test(
         total_obs_dims += len(obs_cols)
 
     dof = max(total_obs_dims - len(numeric_cols), 1)
-    p_value = float(1.0 - stats.chi2.cdf(d2, df=dof))
+    p_value = float(stats.chi2.sf(d2, df=dof))
+    log10_p = float(stats.chi2.logsf(d2, df=dof) / np.log(10.0))
 
     return {
         "chi2": round(d2, 4),
         "df": int(dof),
         "p_value": p_value,
+        "log10_p": round(log10_p, 2),
         "n_patterns": int(len(unique_patterns)),
         "pattern_cols": pattern_cols,
         "numeric_cols": numeric_cols,

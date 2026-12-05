@@ -14,8 +14,8 @@ Toàn bộ dữ liệu thô **không** được đẩy lên repository Git mà �
 
 | Phần | Dạng dữ liệu | Tập dữ liệu | Nguồn công khai (Hugging Face) | Quy mô & Đặc điểm chính |
 | :--- | :--- | :--- | :--- | :--- |
-| **Phần (a)** | Dữ liệu dạng bảng (*Tabular*) | Adult Census Income | [scikit-learn/adult-census-income](https://huggingface.co/datasets/scikit-learn/adult-census-income) | `32.561` bản ghi, `14` thuộc tính (`6` số, `8` phân loại), giá trị thiếu tự nhiên $\ge 5\%$ (`workclass` 5.64%, `occupation` 5.66%), thuộc tính high-cardinality (`native.country`: 41 giá trị), nhãn mất cân bằng (`>50K` ~24.1%). |
-| **Phần (b)** | Dữ liệu ảnh số (*Digital Image*) | PlantVillage (New Plant Diseases) | [BrandonFors/Plant-Diseases-PlantVillage-Dataset](https://huggingface.co/datasets/BrandonFors/Plant-Diseases-PlantVillage-Dataset) | Tập con tái sản xuất gồm `6` lớp lá cây, `6.250` ảnh RGB kích thước gốc $256 \times 256$, tỉ lệ mất cân bằng lớp tự nhiên $4.5\times$ (`> 3x`). |
+| **Phần (a)** | Dữ liệu dạng bảng (*Tabular*) | Adult Census Income | [scikit-learn/adult-census-income](https://huggingface.co/datasets/scikit-learn/adult-census-income) | `32,561` bản ghi, `14` thuộc tính (`6` số, `8` phân loại), giá trị thiếu gốc $\ge 5\%$ (`workclass` 5.64%, `occupation` 5.66%), thuộc tính high-cardinality (`native.country`: 41 giá trị), nhãn mất cân bằng (`>50K` ~24.08%). |
+| **Phần (b)** | Dữ liệu ảnh số (*Digital Image*) | PlantVillage (New Plant Diseases) | [BrandonFors/Plant-Diseases-PlantVillage-Dataset](https://huggingface.co/datasets/BrandonFors/Plant-Diseases-PlantVillage-Dataset) | Tập con có thể tái lập gồm `6` lớp lá cây, `6,250` ảnh RGB kích thước gốc $256 \times 256$, tỉ lệ mất cân bằng lớp `4.50x` (`> 3x`, được thiết kế có chủ đích qua hạn mức lấy mẫu theo lớp). |
 
 ---
 
@@ -60,12 +60,17 @@ pre_processing/
 
 ### Bước 1: Tạo môi trường ảo Python 3.11 và cài đặt thư viện
 
+**Trên Windows (PowerShell):**
 ```powershell
-# Tạo môi trường ảo Python 3.11
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-# Cài đặt đầy đủ thư viện theo đúng phiên bản
+**Trên Linux / macOS (Bash / Zsh):**
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
