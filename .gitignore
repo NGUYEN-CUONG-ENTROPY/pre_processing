@@ -1,0 +1,24 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Jupyter & Book build artifacts
+.ipynb_checkpoints/
+book/_build/
+_build/
+
+# Large raw/processed datasets (downloaded reproducibly by code)
+data/raw/
+data/processed/
+
+# Local assignment brief & agent internals
+pre_processing.pdf
+.agents/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
