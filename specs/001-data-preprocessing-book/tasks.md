@@ -69,9 +69,9 @@
 
 **Independent Test**: Run `jupyter-book build book/` with zero errors and verify `book/_build/html/index.html` renders all chapters, tables, math formulas, and plots.
 
-- [ ] T015 [P] [US3] Author Vietnamese book introduction and navigation overview in `book/index.md`
-- [ ] T016 [US3] Author comprehensive comparative report and critical discussion chapters in `book/report.md` citing exact quantitative results from `data/processed/metrics_tabular.json` and `data/processed/metrics_image.json`
-- [ ] T017 [P] [US3] Author complete repository documentation in `README.md` (Student: Nguyễn Tiến Cường, MSSV: 24127337, dataset descriptions & public HF links, environment setup, Jupyter Book build & GitHub Pages deployment instructions)
+- [X] T015 [P] [US3] Author Vietnamese book introduction and navigation overview in `book/index.md`
+- [X] T016 [US3] Author comprehensive comparative report and critical discussion chapters in `book/report.md` citing exact quantitative results from `data/processed/metrics_tabular.json` and `data/processed/metrics_image.json`
+- [X] T017 [P] [US3] Author complete repository documentation in `README.md` (Student: Nguyễn Tiến Cường, MSSV: 24127337, dataset descriptions & public HF links, environment setup, Jupyter Book build & GitHub Pages deployment instructions)
 - [ ] T018 [US3] Run full `jupyter-book build book/` verification, inspect build output for zero errors/warnings, and verify `git status` and `git log` cleanliness
 
 ---
