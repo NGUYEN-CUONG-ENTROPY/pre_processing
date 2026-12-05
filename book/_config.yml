@@ -1,0 +1,35 @@
+# Jupyter Book Configuration
+title: "Tiền Xử Lý Dữ Liệu — Data Mining & Applications"
+author: "Nguyễn Tiến Cường (MSSV: 24127337)"
+copyright: "2026"
+only_build_toc_files: true
+
+# Notebooks are pre-executed and verified cleanly via nbconvert --execute
+# so GitHub Actions builds are deterministic, fast, and require no large data re-download.
+execute:
+  execute_notebooks: "off"
+
+latex:
+  latex_documents:
+    targetname: book.tex
+
+html:
+  use_issues_button: false
+  use_repository_button: true
+  use_edit_page_button: false
+  home_page_in_navbar: true
+
+repository:
+  url: https://github.com/NGUYEN-CUONG-ENTROPY/pre_processing
+  path_to_book: book
+  branch: main
+
+parse:
+  myst_enable_extensions:
+    - amsmath
+    - dollarmath
+    - colon_fence
+    - deflist
+    - html_admonition
+    - html_image
+    - tasklist

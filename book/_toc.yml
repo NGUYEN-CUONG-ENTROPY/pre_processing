@@ -1,0 +1,17 @@
+# Table of contents
+# Learn more at https://jupyterbook.org/customize/toc.html
+
+format: jb-book
+root: index
+parts:
+  - caption: "Phần (a): Dữ liệu dạng bảng (Tabular Data)"
+    chapters:
+      - file: 01_EDA_tabular
+      - file: 02_preprocessing_tabular
+  - caption: "Phần (b): Dữ liệu ảnh số (Digital Image Data)"
+    chapters:
+      - file: 04_EDA_image
+      - file: 05_preprocessing_image
+  - caption: "Báo cáo tổng hợp & Phân tích so sánh"
+    chapters:
+      - file: report
