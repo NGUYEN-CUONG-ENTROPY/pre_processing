@@ -32,7 +32,7 @@ Tiền xử lý dữ liệu (*Data Preprocessing*) là nền tảng quyết đ�
 
 ---
 
-## Nguyên tắc tái sản xuất (*Reproducibility*)
+## Reproducibility
 
 * Toàn bộ quy trình cố định hạt giống ngẫu nhiên `RANDOM_STATE = 42`.
 * Mọi phép biến đổi có giám sát (điền khuyết, chuẩn hóa, Target Encoding, PCA, SMOTE/ADASYN/Random Undersampling) đều được `fit` nghiêm ngặt trên tập huấn luyện / các fold huấn luyện để **triệt tiêu rò rỉ dữ liệu (*data leakage*)**.
