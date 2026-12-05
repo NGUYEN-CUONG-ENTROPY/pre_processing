@@ -101,12 +101,13 @@ def compute_vif(X: pd.DataFrame) -> pd.DataFrame:
     values = X_with_const.values
 
     records = []
-    for i, col in enumerate(X_clean.columns, start=1):
-        try:
-            vif_val = float(variance_inflation_factor(values, i))
-        except Exception:
-            vif_val = float("inf")
-        records.append({"feature": col, "VIF": vif_val})
+    with np.errstate(divide="ignore", invalid="ignore"):
+        for i, col in enumerate(X_clean.columns, start=1):
+            try:
+                vif_val = float(variance_inflation_factor(values, i))
+            except Exception:
+                vif_val = float("inf")
+            records.append({"feature": col, "VIF": vif_val})
 
     return pd.DataFrame(records).sort_values("VIF", ascending=False).reset_index(drop=True)
 
