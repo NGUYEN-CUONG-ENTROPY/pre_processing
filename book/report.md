@@ -68,12 +68,12 @@ Chương báo cáo này tổng hợp toàn bộ bằng chứng thực nghiệm t
 
 | Chiến lược tái cân bằng | Số mẫu Train | Precision (`>50K`) | Recall (`>50K`) | **F1-macro** | AUC-ROC |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Baseline (No Resampling) | 26,048 (24.1%) | **0.7780** | 0.5944 | 0.7930 | **0.9134** |
-| **SMOTE** | 39,550 (50.0%) | 0.7000 | **0.6786** (+8.4 pp) | **0.7963** | 0.9071 |
-| ADASYN | 39,200 (49.6%) | 0.6690 | 0.6805 (+8.6 pp) | 0.7852 | 0.9031 |
-| Random Undersampling | 12,546 (50.0%) | 0.5684 | **0.8501** (+25.6 pp) | 0.7722 | 0.9121 |
+| Baseline (No Resampling) | 26,048 (24.1%) | **0.7854** | 0.6046 | **0.7987** | **0.9158** |
+| **SMOTE** | 39,550 (50.0%) | 0.6086 | **0.7825** (+17.8 pp) | 0.7825 | 0.9094 |
+| ADASYN | 39,259 (49.6%) | 0.5729 | **0.8246** (+22.0 pp) | 0.7707 | 0.9066 |
+| Random Undersampling | 12,546 (50.0%) | 0.5777 | **0.8508** (+24.6 pp) | 0.7780 | 0.9147 |
 
-* **Kết luận:** **SMOTE** đạt **F1-macro cao nhất (`0.7963`)**, cải thiện Recall lớp thiểu số $+8.4\%$ mà vẫn bảo toàn Precision và AUC-ROC tốt. Quan trọng hơn cả, toàn bộ phép resampling đều chỉ áp dụng **sau khi chia train/test**, tránh hoàn toàn rò rỉ dữ liệu nội suy.
+* **Kết luận:** Trong nhóm tái cân bằng, **SMOTE** đạt **F1-macro cao nhất (`0.7825`)** và tăng vọt Recall lớp thiểu số $+17.8\%$ so với Baseline (`0.6046 -> 0.7825`), trong khi **Random Undersampling** đạt Recall cực đại (`0.8508`) và giữ AUC-ROC sát Baseline (`0.9147`). Quan trọng hơn cả, toàn bộ Target Encoding, StandardScaler và resampling đều được `fit` nghiêm ngặt **chỉ trên tập Train sau khi chia**, triệt tiêu $100\%$ rò rỉ dữ liệu.
 
 ---
 
@@ -114,7 +114,7 @@ Chương báo cáo này tổng hợp toàn bộ bằng chứng thực nghiệm t
 
 #### (3) `[Nâng cao]` PCA Toàn tập & Phát hiện Cạnh ANOVA
 
-* **PCA Toàn tập ($12{,}288$ chiều gốc LAB):** Chỉ cần **$251$ thành phần** ($2.0\%$ số chiều) để giữ **$90\%$ phương sai**, **$490$ thành phần** cho **$95\%$**, và **$1{,}113$ thành phần** cho **$99\%$**.
+* **PCA Toàn tập (toàn bộ $6{,}236$ ảnh sạch, $3{,}072$ chiều CIE LAB $32\times 32\times 3$):** Chỉ cần **$199$ thành phần** ($6.5\%$ số chiều) để giữ **$90\%$ phương sai**, **$425$ thành phần** cho **$95\%$**, và **$1{,}187$ thành phần** cho **$99\%$**.
 * **Phát hiện cạnh & Kiểm định ANOVA một chiều theo Edge Density:**
 
 | Toán tử & Siêu tham số | Mean Edge Density | **ANOVA $F$** | $p$-value | Effect size ($\eta^2$) | Kết luận |
