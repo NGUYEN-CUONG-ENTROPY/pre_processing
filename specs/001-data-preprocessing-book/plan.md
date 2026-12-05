@@ -80,3 +80,24 @@ pre_processing/
 ## Complexity Tracking
 
 No constitution violations; no extra complexity exemptions needed.
+
+## Peer-Review Remediation Design (`FR-009` – `FR-013`)
+
+1. **Image Ablation Upgrade (`book/05_preprocessing_image.ipynb`)**:
+   - Load all 6,236 deduplicated images at $32\times 32$ and $64\times 64$ (compact `float32` / `uint8`) and run **5-fold Stratified Cross-Validation** (`StratifiedKFold(n_splits=5, shuffle=True, random_state=42)`) across **7 explicit stages**:
+     - `0. Baseline (32x32 Gray, raw)`
+     - `1. + Resize 64x64 (Gray)`
+     - `2a. + Color Space: RGB (64x64)`
+     - `2b. + Color Space: HSV (64x64)`
+     - `2c. + Color Space: CIE LAB (64x64)`
+     - `3. + Best Color Space + Per-channel Z-score (fit per fold)`
+     - `4. + Data Augmentation (fit on train fold only)`
+   - Report `mean ± std` for LR Accuracy, LR F1-macro, k-NN Accuracy, and k-NN F1-macro across all 5 folds.
+2. **Tabular Fair Comparison & End-to-End Pipeline (`book/02_preprocessing_tabular.ipynb`)**:
+   - Run in-fold Mutual Information ranking inside 5-fold CV for the curve, and evaluate the **complete recommended end-to-end pipeline** (`Drop(education) -> Mode(cat) -> Train-fit QuantileTransformer(normal) -> Train-fit TargetEncoding -> Train-fit MI Top-10 -> Train-only SMOTE`) vs. Baseline on the exact same 80/20 split with `RandomForestClassifier` and `LogisticRegression`.
+   - Correct imputation commentary (`k-NN (k=3)` has highest RMSE `1.1024`; MICE's marginal `0.01` lead over Mean reflects weak numeric correlations max $|r| \approx 0.15$; real dataset missingness is strictly in categorical columns).
+3. **Statistical Precision & Calibration**:
+   - Update `book/utils/stats_utils.py` `littles_mcar_test` to compute `p_value = float(stats.chi2.sf(d2, df=dof))` and `log10_p = float(stats.chi2.logsf(d2, df=dof) / np.log(10.0))`.
+   - Calibrate Sobel `ksize=5` threshold (`thr=550.0` for 5×5 Sobel gradient scale) so edge density is realistic (~15–30% instead of 85%), and compute exact `log10_p` via `stats.f.logsf` for every edge detector.
+4. **Vietnamese Academic Terminology & Cross-Platform Cleanup**:
+   - Standardize terminology (`tái lập`, `ngăn chặn rò rỉ`, `phù hợp với / gợi ý`, `ước lượng hiệp phương sai`, `ảnh sau khi lọc trùng`), English number formatting (`32,561`, `6,250`, `5.64%`), BOM-free cross-platform `requirements.txt`, Linux/macOS + PowerShell commands in `README.md`, and relative paths in all notebook `print(...)` outputs.
