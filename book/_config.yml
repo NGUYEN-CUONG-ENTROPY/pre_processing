@@ -32,3 +32,7 @@ parse:
     - html_admonition
     - html_image
     - tasklist
+
+sphinx:
+  config:
+    html_show_copyright: false
