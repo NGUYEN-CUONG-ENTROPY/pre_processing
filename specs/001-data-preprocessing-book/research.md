@@ -1,6 +1,6 @@
 # Phase 0 Research & Decisions: Data Preprocessing Jupyter Book
 
-**Feature**: `001-data-preprocessing-book` | **Date**: 2026-12-05
+**Feature**: `001-data-preprocessing-book`
 
 ## 1. Public Datasets (Zero-Auth Reproducible Download)
 

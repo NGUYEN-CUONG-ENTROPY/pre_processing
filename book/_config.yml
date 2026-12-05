@@ -1,7 +1,6 @@
 # Jupyter Book Configuration
 title: "Tiền Xử Lý Dữ Liệu — Data Mining & Applications"
 author: "Nguyễn Tiến Cường (MSSV: 24127337)"
-copyright: "2026"
 only_build_toc_files: true
 
 # Notebooks are pre-executed and verified cleanly via nbconvert --execute

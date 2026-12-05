@@ -1,6 +1,6 @@
 # Data Model & Artifact Contracts: Data Preprocessing Jupyter Book
 
-**Feature**: `001-data-preprocessing-book` | **Date**: 2026-12-05
+**Feature**: `001-data-preprocessing-book`
 
 ## 1. Entities & Data Schemas
 

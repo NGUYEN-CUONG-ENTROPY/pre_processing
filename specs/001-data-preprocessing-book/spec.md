@@ -2,8 +2,6 @@
 
 **Feature Branch**: `001-data-preprocessing-book`
 
-**Created**: 2026-12-05
-
 **Status**: Approved
 
 **Input**: User description: "Complete the Data Mining and Applications Data Preprocessing project for Student Nguyễn Tiến Cường (MSSV: 24127337) covering Part (a) Tabular Data (Adult Census Income) and Part (b) Digital Image Data (PlantVillage / New Plant Diseases Dataset), including all [Advanced] bonus sections, written in Vietnamese as a single Jupyter Book publishable on GitHub Pages, with granular Git commit history and strict Spec Kit governance."

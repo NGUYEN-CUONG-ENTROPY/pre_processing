@@ -1,6 +1,6 @@
 # Quickstart & Validation Guide: Data Preprocessing Jupyter Book
 
-**Feature**: `001-data-preprocessing-book` | **Date**: 2026-12-05
+**Feature**: `001-data-preprocessing-book`
 
 ## 1. Environment Setup (Windows PowerShell)
 

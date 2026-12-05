@@ -54,4 +54,4 @@ All implementation MUST strictly follow the 6-gate GitHub Spec Kit lifecycle (`c
 
 This constitution supersedes ad-hoc practices for this repository. Amendments require explicit rationale, a semantic version bump (`MAJOR` for principle removals/redefinitions, `MINOR` for new principles or expanded scope, `PATCH` for wording clarifications), and updating `Last Amended`. Every implementation task and commit MUST comply with Principles I–VI.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-05 | **Last Amended**: 2026-12-05
+**Version**: 1.0.0

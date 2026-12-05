@@ -1,6 +1,6 @@
 # Implementation Plan: Data Preprocessing Jupyter Book (Tabular & Digital Image)
 
-**Branch**: `001-data-preprocessing-book` | **Date**: 2026-12-05 | **Spec**: [spec.md](spec.md)
+**Branch**: `001-data-preprocessing-book` | **Spec**: [spec.md](spec.md)
 
 **Input**: Feature specification from `specs/001-data-preprocessing-book/spec.md`
 

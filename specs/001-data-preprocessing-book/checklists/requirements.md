@@ -1,7 +1,6 @@
 # Specification Quality Checklist: Data Preprocessing Jupyter Book
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning  
-**Created**: 2026-12-05  
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality
