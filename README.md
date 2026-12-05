@@ -57,9 +57,15 @@ pre_processing/
 ```
 
 ### Vai trò của công cụ Spec Kit (`.specify/` và `specs/`)
-Đồ án được quản lý và phát triển theo phương pháp **Specification-Driven Development (SDD)** sử dụng công cụ **GitHub Spec Kit (`specify-cli`)**:
-* **`.specify/memory/constitution.md`**: Quy định các nguyên tắc kỹ thuật bất biến của đồ án (chuẩn mực thống kê, chống rò rỉ dữ liệu, cấu trúc 3 ô Lý thuyết → Code → Phân tích, lịch sử commit rõ ràng).
-* **`specs/001-data-preprocessing-book/`**: Lưu toàn bộ hồ sơ thiết kế từ trước khi viết mã và cả chu trình rà soát/khắc phục lỗi sau kiểm thử (`spec.md` định nghĩa **cái gì cần làm** qua `FR-001`–`FR-013`, `plan.md` và `data-model.md` thiết kế **cách làm**, còn `tasks.md` chia nhỏ thành **26 tác vụ độc lập `T001`–`T026`** để đối chiếu và nghiệm thu từng bước qua lịch sử commit).
+
+Đồ án áp dụng phương pháp **Specification-Driven Development (SDD)** với công cụ **GitHub Spec Kit (`specify-cli`)** nhằm giải quyết mục tiêu cốt lõi: **buộc người thực hiện hiểu sâu bài toán, thống nhất thiết kế và nắm rõ logic mã nguồn *trước khi* viết bất kỳ dòng code nào (*Understand Before Coding*)**, tránh hoàn toàn kiểu làm việc cảm tính (*"vibe coding"*) hay sinh mã thiếu kiểm soát.
+
+Cụ thể, Spec Kit đóng vai trò như một **hợp đồng kỹ thuật và nguồn chân lý duy nhất (*single source of truth*)** giúp:
+* **Hiểu rõ trước khi cài đặt:** Làm rõ toàn bộ yêu cầu, giả định, trường hợp biên (*edge cases*), tiêu chí nghiệm thu và kiến trúc dữ liệu trước khi đụng đến code, đảm bảo người làm làm chủ 100% quyết định thiết kế thay vì để công cụ tự suy đoán.
+* **Chống trôi ngữ cảnh & phát hiện lỗi sớm (*Shift Debugging Left*):** Mọi quyết định thống kê và kỹ thuật đều được văn bản hóa trực tiếp trong repository, giúp phát hiện lỗ hổng phương pháp luận ngay từ khâu đặc tả và thuận tiện rà soát, bảo vệ khi vấn đáp.
+* **Cấu trúc tài liệu trong repository:**
+  * **`.specify/memory/constitution.md`**: Quy định các nguyên tắc kỹ thuật bất biến của đồ án (chuẩn mực thống kê, chống rò rỉ dữ liệu, cấu trúc 3 ô Lý thuyết → Code → Phân tích, lịch sử commit minh bạch).
+  * **`specs/001-data-preprocessing-book/`**: Lưu trọn vẹn chu trình từ đặc tả đến nghiệm thu — `spec.md` định nghĩa **cái gì cần làm** (`FR-001`–`FR-013`), `plan.md` / `research.md` / `data-model.md` thiết kế **cách làm**, và `tasks.md` chia nhỏ thành **26 tác vụ độc lập (`T001`–`T026`)** gắn liền với từng commit kiểm chứng.
 
 ---
 
