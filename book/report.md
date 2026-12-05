@@ -32,11 +32,11 @@ Chương báo cáo này tổng hợp toàn bộ bằng chứng thực nghiệm t
 
 | Phương pháp | Số ngoại lai | Tỉ lệ (%) | Nhận xét phê bình |
 | :--- | :---: | :---: | :--- |
-| **IQR ($1.5\times\text{IQR}$)** | 3,999 | **39.99%** | Thất bại trên biến *zero-inflated* (`capital.gain`/`loss` có $\text{IQR}=0$) |
-| **Z-score ($|z|>3$)** | 820 | 8.20% | Bắt đuôi nặng toàn cục nhưng giả định đối xứng |
-| **Isolation Forest ($c=0.01 / 0.05 / 0.10$)** | 100 / 500 / 1,000 | 1.0% / 5.0% / 10.0% | Linh hoạt, kiểm soát được tỉ lệ loại bỏ |
-| **LOF ($k=10 / 20 / 50$)** | 500 | 5.00% | Nhạy mật độ cục bộ; độ chồng chéo Jaccard thấp với IsoForest |
-| **DBSCAN (`eps=1.35`)** | 206 | **2.06%** | Tự phát hiện điểm cô lập mật độ thấp mà không cần ép tỉ lệ |
+| **IQR** ($1.5 \times \text{IQR}$) | 3,999 | **39.99%** | Thất bại trên biến *zero-inflated* (`capital.gain`/`loss` có $\text{IQR}=0$) |
+| **Z-score** ($\lvert z \rvert > 3$) | 820 | 8.20% | Bắt đuôi nặng toàn cục nhưng giả định đối xứng |
+| **Isolation Forest** ($c = 0.01 / 0.05 / 0.10$) | 100 / 500 / 1,000 | 1.0% / 5.0% / 10.0% | Linh hoạt, kiểm soát được tỉ lệ loại bỏ |
+| **LOF** ($k = 10 / 20 / 50$) | 500 | 5.00% | Nhạy mật độ cục bộ; độ chồng chéo Jaccard thấp với IsoForest |
+| **DBSCAN** (`eps=1.35`) | 206 | **2.06%** | Tự phát hiện điểm cô lập mật độ thấp mà không cần ép tỉ lệ |
 
 * **Kiểm định KS sau khi loại ngoại lai bằng `IsoForest (c=0.05)`:** Chỉ có `capital.loss` thay đổi phân phối có ý nghĩa thống kê ($D_{\text{KS}} = 0.0307$, $p = 0.0002$), còn `age`, `fnlwgt`, `education.num`, `hours.per.week` hầu như bất biến ($p > 0.50$). Tuy nhiên, vì `capital.gain`/`capital.loss` cao là **tín hiệu dự báo thu nhập `>50K` thật sự** (không phải lỗi cảm biến), việc xóa ngoại lai mù quáng là phản tác dụng; giải pháp đúng là giữ lại và áp dụng **Quantile Transform** hoặc **Robust Scaling**.
 
@@ -89,12 +89,22 @@ Chương báo cáo này tổng hợp toàn bộ bằng chứng thực nghiệm t
 
 #### (1) Đánh giá Resize (SSIM & PSNR) và Không gian Màu (PCA $k=50$)
 
-| Kích thước Resize | Số chiều RGB | SSIM (Mean $\pm$ Std) | PSNR (dB) | | Không gian màu ($64\times 64$) | Số chiều | PCA $k=50$ Var (%) |
-| :--- | :---: | :---: | :---: | :---: | :--- | :---: | :---: |
-| $32 \times 32$ | 3,072 | $0.4917 \pm 0.1979$ | $25.18$ | | Grayscale | 4,096 | **79.69%** |
-| **$64 \times 64$ (Chọn)** | **12,288** | **$0.6065 \pm 0.1960$** | **$27.25$** | | RGB | 12,288 | 77.38% |
-| $128 \times 128$ | 49,152 | $0.7600 \pm 0.1548$ | $29.97$ | | **CIE LAB (Chọn)** | **12,288** | **75.55%** |
-| | | | | | HSV | 12,288 | 70.63% |
+**Bảng A — Chất lượng ảnh theo kích thước Resize:**
+
+| Kích thước Resize | Số chiều RGB | SSIM (Mean ± Std) | PSNR (dB) |
+| :--- | :---: | :---: | :---: |
+| $32 \times 32$ | 3,072 | $0.4917 \pm 0.1979$ | 25.18 |
+| **64 × 64 (Chọn)** | **12,288** | **0.6065 ± 0.1960** | **27.25** |
+| $128 \times 128$ | 49,152 | $0.7600 \pm 0.1548$ | 29.97 |
+
+**Bảng B — Phương sai giải thích PCA ($k = 50$) theo Không gian Màu ($64 \times 64$):**
+
+| Không gian màu | Số chiều gốc | PCA $k = 50$ Var (%) |
+| :--- | :---: | :---: |
+| Grayscale | 4,096 | **79.69%** |
+| RGB | 12,288 | 77.38% |
+| **CIE LAB (Chọn)** | **12,288** | **75.55%** |
+| HSV | 12,288 | 70.63% |
 
 * **Nhận xét phê bình:** Một phát hiện rất quan trọng là **tỉ lệ phương sai PCA cao nhất (Grayscale `79.69%`) KHÔNG đồng nghĩa với khả năng phân loại tốt nhất!** Grayscale có tỉ lệ phương sai nén cao chỉ vì đã bỏ mất 2 kênh màu ($3\times$ ít chiều hơn), nhưng lại đánh mất hoàn toàn sắc tố vàng/nâu phân biệt bệnh lá.
 
