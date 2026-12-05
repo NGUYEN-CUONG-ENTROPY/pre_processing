@@ -15,9 +15,9 @@
 
 **Purpose**: Initialize Python 3.11 virtual environment, install pinned dependencies, and configure Jupyter Book metadata.
 
-- [ ] T001 Create Python 3.11 virtual environment `.venv` via `uv`, install all required packages, and export exact pinned versions to `requirements.txt`
-- [ ] T002 [P] Create Jupyter Book configuration in `book/_config.yml` and table of contents in `book/_toc.yml`
-- [ ] T003 [P] Create GitHub Pages automated build & deploy workflow in `.github/workflows/deploy-book.yml`
+- [X] T001 Create Python 3.11 virtual environment `.venv` via `uv`, install all required packages, and export exact pinned versions to `requirements.txt`
+- [X] T002 [P] Create Jupyter Book configuration in `book/_config.yml` and table of contents in `book/_toc.yml`
+- [X] T003 [P] Create GitHub Pages automated build & deploy workflow in `.github/workflows/deploy-book.yml`
 
 ---
 
@@ -25,9 +25,9 @@
 
 **Purpose**: Build and verify the core helper modules that all four notebooks depend on (blocks US1 and US2).
 
-- [ ] T004 Create package initializer `book/utils/__init__.py` and implement reproducible Hugging Face loaders (`load_adult_census`, `load_plantvillage_subset`) in `book/utils/data_loader.py` satisfying `data-model.md` (`AdultCensusDataset.row_count`, `AdultCensusDataset.missing_values`, `AdultCensusDataset.high_cardinality_feature`, `PlantVillageSubset.num_classes`, `PlantVillageSubset.num_images`, `PlantVillageSubset.imbalance_ratio`)
-- [ ] T005 [P] Implement statistical and evaluation helpers (`littles_mcar_test`, `compute_vif`, `jaccard_matrix`, `save_metrics`) in `book/utils/stats_utils.py` supporting `data-model.md` (`MetricRegistry`)
-- [ ] T006 Verify `book/utils/data_loader.py` end-to-end by downloading and caching both datasets under gitignored `data/raw/` and asserting all schema/missingness/imbalance constraints
+- [X] T004 Create package initializer `book/utils/__init__.py` and implement reproducible Hugging Face loaders (`load_adult_census`, `load_plantvillage_subset`) in `book/utils/data_loader.py` satisfying `data-model.md` (`AdultCensusDataset.row_count`, `AdultCensusDataset.missing_values`, `AdultCensusDataset.high_cardinality_feature`, `PlantVillageSubset.num_classes`, `PlantVillageSubset.num_images`, `PlantVillageSubset.imbalance_ratio`)
+- [X] T005 [P] Implement statistical and evaluation helpers (`littles_mcar_test`, `compute_vif`, `jaccard_matrix`, `save_metrics`) in `book/utils/stats_utils.py` supporting `data-model.md` (`MetricRegistry`)
+- [X] T006 Verify `book/utils/data_loader.py` end-to-end by downloading and caching both datasets under gitignored `data/raw/` and asserting all schema/missingness/imbalance constraints
 
 **Checkpoint**: Both datasets cached reproducibly and helper utilities verified.
 
